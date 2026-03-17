@@ -1,0 +1,27 @@
+namespace Talleyrand.Utils.Enum
+{
+    public enum UnityCompEventEnum
+    {
+        None,
+        ObjectStart,
+        ObjectDestroy,
+        TriggerEnter,
+        TriggerExit,
+        TriggerEnter2D,
+        TriggerExit2D,
+        CollisionEnter,
+        CollisionExit,
+        CollisionEnter2D,
+        CollisionExit2D,
+        ObjectEnable,
+        ObjectDisable,
+        ObjectMouseEnter,
+        ObjectMouseExit,
+        ObjectMouseDown,
+        ObjectMouseUp,
+        UIMouseEnter,
+        UIMouseExit,
+        UIMouseDown,
+        UIMouseUp,
+    }
+}
