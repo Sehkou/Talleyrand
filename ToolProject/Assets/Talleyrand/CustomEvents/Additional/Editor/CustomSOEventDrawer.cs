@@ -8,10 +8,11 @@ namespace Talleyrand.CustomEvent.Additional
     [CustomEditor(typeof(CustomSOEvent),true)]
     public class CustomSOEventDrawer : Editor
     {
-        private const string DEBUG_PROPERTY = "m_IsInDebug";
-        private const string REGISTER_PROPERTY = "m_RegisterCount";
+        private const string DEBUG_PROPERTY = "isInDebug";
+        private const string REGISTER_PROPERTY = "registerCount";
 
         private const string EMIT_BUTTON = "☼ EMIT ☼";
+        private const string SHOW_BUTTON = "SHOW IN FOLDER";
 
         private CustomSOEvent _Target;
 
@@ -32,8 +33,11 @@ namespace Talleyrand.CustomEvent.Additional
                 EditorGUILayout.PropertyField(serializedObject.FindProperty(REGISTER_PROPERTY));
                 serializedObject.ApplyModifiedProperties();
 
-                if (GUILayout.Button(EMIT_BUTTON)) _Target.Raise();
+                if (GUILayout.Button(EMIT_BUTTON)) _Target.Raise();                
             }
+
+            GUILayout.Space(EditorGUIUtility.singleLineHeight);
+            if (GUILayout.Button(SHOW_BUTTON)) EditorGUIUtility.PingObject(_Target);
 
             serializedObject.ApplyModifiedProperties();
         }

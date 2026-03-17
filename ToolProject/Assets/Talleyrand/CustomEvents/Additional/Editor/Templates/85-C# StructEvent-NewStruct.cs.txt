@@ -1,0 +1,4 @@
+using UnityEngine;
+
+[CreateAssetMenu(fileName = "#SCRIPTNAME#", menuName = "Scriptable Objects/EventSO/Platformer/#SCRIPTNAME#")]
+public class #SCRIPTNAME# : StructEvent<WriteType> { }

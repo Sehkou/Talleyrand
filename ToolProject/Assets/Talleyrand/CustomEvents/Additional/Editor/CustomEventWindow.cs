@@ -1,4 +1,5 @@
-﻿using Talleyrand.CustomEvent;
+﻿using System;
+using Talleyrand.CustomEvent;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
@@ -19,26 +20,53 @@ namespace Talleyrand.CustomEvent.Additional
         private CustomSOEvent _CurrentTarget;
         private int _TabIndex = 0;
 
+        private string _Filter = "";
+
+        private string _Path = "Assets/Talleyrand/CustomEvent/ScriptableObject/CustomEvent";
+        private string _Type = "None";
+
 
         [MenuItem(WINDOW_GROUP + WINDOW_NAME)]
         public static void ShowExample()
         {
             CustomEventWindow lWindow = GetWindow<CustomEventWindow>();
             lWindow.titleContent = new GUIContent(WINDOW_NAME);
-            lWindow.minSize = new Vector2(500f, 200f);        
+            lWindow.minSize = new Vector2(500f, 200f);
+            lWindow.GetSOEvents();
         }
 
         public void OnGUI()
         {
+            int lPreviousTab = _TabIndex;
             _TabIndex = GUILayout.Toolbar(_TabIndex, new string[] { "DEBUG", "CREATION" });
+
+            if (lPreviousTab != _TabIndex) GUI.FocusControl(null);
+
+            EditorGUILayout.Space(20f);
+
+            if (_TabIndex == 0) DrawDebug();
+            if (_TabIndex == 1) DrawCreation();
+           
+        }
+
+        private void DrawCreation()
+        {
+            EditorGUILayout.LabelField("Script Creation");
+            _Path = EditorGUILayout.TextField("Choose a path :", _Path);
+            _Type = EditorGUILayout.TextField("Event Type :", _Type);
+        }
+
+        private void DrawDebug()
+        {
             if (GUILayout.Button(SETTINGS_BUTTON)) GetSOEvents();
+
             EditorGUILayout.BeginHorizontal();
             DrawEventSelection();
             DrawEventInfo();
             EditorGUILayout.EndHorizontal();
         }
 
-        public void GetSOEvents()
+        private void GetSOEvents()
         {
             string[] guids = AssetDatabase.FindAssets("t:CustomSOEvent");
             CustomSOEvent[] lList = new CustomSOEvent[guids.Length];
@@ -51,33 +79,47 @@ namespace Talleyrand.CustomEvent.Additional
             _CurrentTarget = null;
         }
 
-        public void DrawEventSelection()
+        private void DrawEventSelection()
         {
             EditorGUILayout.BeginVertical(GUILayout.Width(EditorGUIUtility.currentViewWidth * 0.6f));
             EditorGUILayout.Space(5f);
             EditorGUILayout.LabelField("Events");
 
-            _ScrollPos = GUILayout.BeginScrollView(_ScrollPos);
+            _Filter = EditorGUILayout.TextField("Filtrer par nom :", _Filter);
+
+            _ScrollPos = GUILayout.BeginScrollView(_ScrollPos, "box");
 
             if (_CustomSOEvents != null)
             {
                 for (int i = 0; i < _CustomSOEvents.Length; i++)
                 {
+                    if (!_CustomSOEvents[i].name.Contains(_Filter)) continue;
+
+                    GUI.color = Color.white;
+                    if (_CustomSOEvents[i].isInDebug) GUI.color = Color.yellow;
+                    if (_CustomSOEvents[i] == _CurrentTarget) GUI.color = Color.green;
                     if (GUILayout.Button(_CustomSOEvents[i].name))
                     {
-                        if (_CustomSOEvents[i] == _CurrentTarget)
-                        _EventInspector = Editor.CreateEditor(_CustomSOEvents[i]);
-                    }
-                        
-                        
+                        if (_CurrentTarget == _CustomSOEvents[i])
+                        {
+                            _EventInspector = null;
+                            _CurrentTarget = null;
+                        }
+                        else
+                        {
+                            _EventInspector = Editor.CreateEditor(_CustomSOEvents[i]);
+                            _CurrentTarget = _CustomSOEvents[i];
+                        } 
+                    }   
                 }
+                GUI.color = Color.white;
             }
 
             GUILayout.EndScrollView();
             EditorGUILayout.EndVertical();
         }
 
-        public void DrawEventInfo()
+        private void DrawEventInfo()
         {
             EditorGUILayout.BeginVertical();
 

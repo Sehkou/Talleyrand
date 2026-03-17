@@ -9,12 +9,12 @@ namespace Talleyrand.CustomEvent
     {
         protected event Action m_ActionEvent;
 #if UNITY_EDITOR
-        public bool m_IsInDebug;
-        public int m_RegisterCount;
+        public bool isInDebug;
+        public int registerCount;
 
         private void OnEnable()
         {
-            m_RegisterCount = 0;
+            registerCount = 0;
         }
 #endif
 
@@ -23,7 +23,7 @@ namespace Talleyrand.CustomEvent
         {
             m_ActionEvent?.Invoke();
 #if UNITY_EDITOR
-            if (m_IsInDebug) Debug.Log(name + " raised");
+            if (isInDebug) Debug.Log(name + " raised");
 #endif 
         }
 
@@ -31,7 +31,7 @@ namespace Talleyrand.CustomEvent
         {
             m_ActionEvent += pListener;
 #if UNITY_EDITOR
-            m_RegisterCount++;
+            registerCount++;
 #endif
         }
 
@@ -39,7 +39,7 @@ namespace Talleyrand.CustomEvent
         {
             m_ActionEvent -= pListener;
 #if UNITY_EDITOR
-            m_RegisterCount--;
+            registerCount--;
 #endif
         }
     }
