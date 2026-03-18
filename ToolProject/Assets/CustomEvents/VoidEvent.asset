@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16d3d9d209f964a43a4f5c09026e9cb3, type: 3}
   m_Name: VoidEvent
   m_EditorClassIdentifier: 
-  m_IsInDebug: 0
-  m_RegisterCount: 0
+  isInDebug: 0
+  registerCount: 0

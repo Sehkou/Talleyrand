@@ -1,9 +1,5 @@
-﻿using System;
-using Talleyrand.CustomEvent;
-using UnityEditor;
+﻿using UnityEditor;
 using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.UIElements;
 
 namespace Talleyrand.CustomEvent.Additional
 {
