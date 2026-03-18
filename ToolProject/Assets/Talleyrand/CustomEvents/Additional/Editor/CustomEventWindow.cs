@@ -5,10 +5,11 @@ namespace Talleyrand.CustomEvent.Additional
 {
     public class CustomEventWindow : EditorWindow
     {
-        private const string WINDOW_GROUP = "CustomEvent/";
-        private const string WINDOW_NAME = "ToolWindow";
+        private const string WINDOW_GROUP = "CustomEvent";
+        private const string WINDOW_NAME = "/ToolWindow";
 
         private const string SETTINGS_BUTTON = "UPDATE LIST";
+        private const string CREATE_BUTTON = "CREATE NEW SCRIPT";
 
         private Vector2 _ScrollPos;
         private Editor _EventInspector;
@@ -18,7 +19,8 @@ namespace Talleyrand.CustomEvent.Additional
 
         private string _Filter = "";
 
-        private string _Path = "Assets/Talleyrand/CustomEvent/ScriptableObject/CustomEvent";
+        private string _Path = EventStructConstructor.FOLDER_PATH;
+        private string _MenuName = EventStructConstructor.MENU_NAME;
         private string _Type = "None";
 
 
@@ -49,7 +51,12 @@ namespace Talleyrand.CustomEvent.Additional
         {
             EditorGUILayout.LabelField("Script Creation");
             _Path = EditorGUILayout.TextField("Choose a path :", _Path);
+            _MenuName = EditorGUILayout.TextField("Menu name :", _MenuName);
+            EditorGUILayout.Space(16f);
             _Type = EditorGUILayout.TextField("Event Type :", _Type);
+            EditorGUILayout.Space(16f);
+
+            if (GUILayout.Button(CREATE_BUTTON)) EventStructConstructor.CreateScript(_Type, _Path, _MenuName);
         }
 
         private void DrawDebug()

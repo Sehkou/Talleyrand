@@ -1,4 +1,7 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "#SCRIPTNAME#", menuName = "Scriptable Objects/EventSO/Platformer/#SCRIPTNAME#")]
-public class #SCRIPTNAME# : StructEvent<#TYPE> { }
+namespace Talleyrand.CustomEvent
+{
+	[CreateAssetMenu(fileName = "#SCRIPTNAME#", menuName = "Scriptable Objects/Events/#MENU/#SCRIPTNAME#")]
+	public class #SCRIPTNAME# : StructEvent<#TYPE> { }
+}

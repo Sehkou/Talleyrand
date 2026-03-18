@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Talleyrand.CustomEvent
 {
-    [CreateAssetMenu(fileName = "VoidEvent", menuName = "Scriptable Objects/Events/Clasic Unity/Void")]
+    [CreateAssetMenu(fileName = "VoidEvent", menuName = "Scriptable Objects/Events/Classic Unity/Void")]
     public class VoidEvent : CustomSOEvent { }
 }
 
