@@ -1,0 +1,20 @@
+{
+  "name": "Talleyrand.Events.Editor",
+  "rootNamespace": "Talleyrand.Events.Editor",
+  "references": [
+    "Talleyrand.Events",
+    "Talleyrand.Utils",
+    "Talleyrand.Utils.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

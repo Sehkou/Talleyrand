@@ -1,0 +1,16 @@
+{
+  "name": "Talleyrand.Events",
+  "rootNamespace": "Talleyrand.Events",
+  "references": [
+    "Talleyrand.Utils"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

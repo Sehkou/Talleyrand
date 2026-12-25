@@ -1,7 +1,0 @@
-using UnityEngine;
-
-namespace Talleyrand.CustomEvent
-{
-	[CreateAssetMenu(fileName = "#SCRIPTNAME#", menuName = "Scriptable Objects/Events/#MENU/#SCRIPTNAME#")]
-	public class #SCRIPTNAME# : StructEvent<#TYPE> { }
-}

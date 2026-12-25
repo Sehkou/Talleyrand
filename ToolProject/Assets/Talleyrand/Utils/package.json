@@ -1,0 +1,10 @@
+{
+  "name": "com.talleyrand.utils",
+  "version": "0.1.0",
+  "displayName": "Talleyrand Utils",
+  "description": "Core utilities, attributes, and Unity component lifecycle event handlers for Talleyrand packages.",
+  "unity": "6000.0",
+  "author": {
+    "name": "Clement PERSYN"
+  }
+}

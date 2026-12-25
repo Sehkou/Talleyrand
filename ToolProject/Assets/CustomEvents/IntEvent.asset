@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2314913853c225944b165af50e2a445d, type: 3}
   m_Name: IntEvent
   m_EditorClassIdentifier: 
-  isInDebug: 0
-  registerCount: 0
+  _description: 
+  _logOnRaise: 0
+  _debugPayload: 0
