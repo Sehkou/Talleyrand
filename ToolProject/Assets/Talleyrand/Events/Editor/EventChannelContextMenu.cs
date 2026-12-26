@@ -133,7 +133,7 @@ namespace Talleyrand.Events.Editor
                 payloadType: analysis.FullTypeName,
                 outputFolder: EventChannelScriptGenerator.ConfiguredOutputFolder,
                 menuCategory: EventChannelScriptGenerator.DefaultMenuCategory,
-                targetNamespace: EventChannelScriptGenerator.DefaultNamespace);
+                targetNamespace: analysis.NamespaceName);
         }
 
         private static void WritePreservingBom(string filePath, string content)

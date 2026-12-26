@@ -29,11 +29,18 @@ namespace Talleyrand.Events.StateMachine
         }
 
         private sealed class BindingSubscription
+#if DEBUG
+            : IDebugChannelSubscriberOwner
+#endif
         {
             private readonly EventToState<T> _owner;
             private readonly int _bindingIndex;
             public readonly Action Callback;
             public VoidEventChannel SubscribedChannel;
+
+#if DEBUG
+            public UnityEngine.Object DebugOwner => _owner;
+#endif
 
             public BindingSubscription(EventToState<T> owner, int bindingIndex)
             {

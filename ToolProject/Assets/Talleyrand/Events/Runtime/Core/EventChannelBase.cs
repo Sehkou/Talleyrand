@@ -38,5 +38,22 @@ namespace Talleyrand.Events
         /// Déclenche une émission de test (avec la valeur de debug configurée pour les canaux typés).
         /// </summary>
         public abstract void RaiseDebug();
+
+#if DEBUG
+        /// <summary>
+        /// Collecte la liste des delegates actuellement abonnés (introspection Editor uniquement).
+        /// </summary>
+        internal abstract void CollectDebugSubscribers(System.Collections.Generic.List<System.Delegate> results);
+#endif
     }
+
+#if DEBUG
+    /// <summary>
+    /// Interface interne permettant à un wrapper d'abonnement (ex. <c>EventToState</c>) d'exposer son composant Unity propriétaire à l'éditeur.
+    /// </summary>
+    internal interface IDebugChannelSubscriberOwner
+    {
+        UnityEngine.Object DebugOwner { get; }
+    }
+#endif
 }

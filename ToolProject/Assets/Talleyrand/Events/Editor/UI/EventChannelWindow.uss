@@ -1,0 +1,691 @@
+/* Talleyrand Event Channels — Unity Dark Pro Theme + Responsive Narrow Dock Support */
+
+.tew-root {
+    --c-canvas: var(--unity-colors-toolbar-background);
+    --c-card: var(--unity-colors-default-background);
+    --c-surface: var(--unity-colors-inspector_titlebar-background);
+    --c-surface-hover: var(--unity-colors-button-background-hover);
+    --c-surface-selected: #1C3A5E;
+
+    --c-border: var(--unity-colors-default-border);
+    --c-border-subtle: rgba(0, 0, 0, 0.20);
+    --c-border-selected: #2B8FF5;
+
+    --c-primary: #1478E0;
+    --c-primary-hover: #2488F2;
+
+    --c-text: var(--unity-colors-default-text);
+    --c-text-muted: var(--unity-colors-label-text);
+    --c-text-soft: var(--unity-colors-default-text-disabled);
+
+    --c-mint-bg: rgba(46, 184, 138, 0.18);
+    --c-mint-fg: #63E2B7;
+    --c-mint-solid: #36C694;
+
+    --c-violet-bg: rgba(166, 124, 248, 0.18);
+    --c-violet-fg: #CAB2FF;
+
+    --c-sky-bg: rgba(76, 145, 219, 0.20);
+    --c-sky-fg: #87C1FA;
+
+    --c-yellow-bg: rgba(235, 180, 52, 0.18);
+    --c-yellow-fg: #F5CE70;
+
+    --c-coral-bg: rgba(235, 106, 68, 0.22);
+    --c-coral-fg: #FFA085;
+
+    flex-grow: 1;
+    background-color: var(--c-canvas);
+    color: var(--c-text);
+}
+
+/* ==================== COMPACT RESPONSIVE TOP BAR ==================== */
+
+.tew-topbar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-top: 10px;
+    padding-bottom: 6px;
+    flex-shrink: 0;
+}
+
+.tew-nav-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.tew-status-pill {
+    flex-direction: row;
+    align-items: center;
+    background-color: var(--c-card);
+    border-radius: 15px;
+    padding-left: 10px;
+    padding-right: 10px;
+    height: 30px;
+    margin-right: 6px;
+    margin-bottom: 4px;
+    border-width: 1px;
+    border-color: var(--c-border);
+    flex-shrink: 0;
+}
+
+.tew-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 4px;
+    background-color: var(--c-text-soft);
+    margin-right: 6px;
+    flex-shrink: 0;
+}
+
+.tew-status-dot--live {
+    background-color: var(--c-mint-solid);
+}
+
+.tew-status-text {
+    font-size: 11px;
+    color: var(--c-text-muted);
+}
+
+.tew-status-text--live {
+    color: var(--c-mint-fg);
+    -unity-font-style: bold;
+}
+
+.tew-nav-pill {
+    flex-direction: row;
+    align-items: center;
+    height: 30px;
+    padding-left: 12px;
+    padding-right: 12px;
+    border-radius: 15px;
+    margin-right: 5px;
+    margin-bottom: 4px;
+    background-color: var(--c-card);
+    border-width: 1px;
+    border-color: var(--c-border);
+    flex-shrink: 0;
+    transition-property: background-color, border-color;
+    transition-duration: 0.1s;
+}
+
+.tew-nav-pill:hover {
+    background-color: var(--c-surface-hover);
+}
+
+.tew-nav-pill--active {
+    background-color: var(--c-primary);
+    border-color: var(--c-border-selected);
+}
+
+.tew-nav-pill--active:hover {
+    background-color: var(--c-primary-hover);
+}
+
+.tew-nav-label {
+    font-size: 11px;
+    -unity-font-style: bold;
+    color: var(--c-text-muted);
+}
+
+.tew-nav-label--active {
+    color: #FFFFFF;
+}
+
+.tew-nav-count {
+    font-size: 10px;
+    -unity-font-style: bold;
+    margin-left: 5px;
+    padding-left: 5px;
+    padding-right: 5px;
+    padding-top: 1px;
+    padding-bottom: 1px;
+    border-radius: 8px;
+    background-color: var(--c-surface);
+    color: var(--c-text-muted);
+}
+
+.tew-nav-count--active {
+    background-color: rgba(255, 255, 255, 0.20);
+    color: #FFFFFF;
+}
+
+.tew-actions-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 4px;
+    flex-shrink: 0;
+}
+
+.tew-circle-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 15px;
+    background-color: var(--c-card);
+    border-width: 1px;
+    border-color: var(--c-border);
+    align-items: center;
+    justify-content: center;
+    margin-left: 5px;
+    padding: 0;
+    flex-shrink: 0;
+    transition-property: background-color, border-color;
+    transition-duration: 0.1s;
+}
+
+.tew-circle-btn:hover {
+    background-color: var(--c-surface-hover);
+}
+
+.tew-circle-btn--active {
+    background-color: var(--c-primary);
+    border-color: var(--c-border-selected);
+}
+
+.tew-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: var(--c-text);
+}
+
+.tew-icon--muted {
+    -unity-background-image-tint-color: var(--c-text-muted);
+}
+
+.tew-icon--white {
+    -unity-background-image-tint-color: #FFFFFF;
+}
+
+/* ==================== WORKSPACE & CARDS ==================== */
+
+.tew-workspace {
+    flex-grow: 1;
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-bottom: 12px;
+}
+
+.tew-card {
+    background-color: var(--c-card);
+    border-radius: 12px;
+    border-width: 1px;
+    border-color: var(--c-border);
+    padding: 14px;
+    margin-bottom: 10px;
+}
+
+.tew-card-title {
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: var(--c-text);
+    flex-shrink: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tew-card-subtitle {
+    font-size: 11px;
+    color: var(--c-text-muted);
+    margin-top: 3px;
+    white-space: normal;
+}
+
+.tew-path-line {
+    font-size: 11px;
+    color: var(--c-text-muted);
+    margin-top: 4px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    -unity-text-overflow-position: middle;
+}
+
+.tew-card-header-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+/* ==================== SPLIT PANES (WIDE & NARROW) ==================== */
+
+.tew-pane-shell-a {
+    flex-grow: 1;
+    padding-right: 6px;
+}
+
+.tew-pane-shell-a--stacked {
+    padding-right: 0;
+    padding-bottom: 6px;
+}
+
+.tew-pane-shell-b {
+    flex-grow: 1;
+    padding-left: 6px;
+}
+
+.tew-pane-shell-b--stacked {
+    padding-left: 0;
+    padding-top: 6px;
+}
+
+.tew-list-card {
+    flex-grow: 1;
+    background-color: var(--c-card);
+    border-radius: 12px;
+    border-width: 1px;
+    border-color: var(--c-border);
+    padding: 10px;
+}
+
+.tew-search-pill {
+    flex-direction: row;
+    align-items: center;
+    background-color: var(--c-canvas);
+    border-radius: 9px;
+    border-width: 1px;
+    border-color: var(--c-border);
+    padding-left: 9px;
+    padding-right: 6px;
+    height: 28px;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+}
+
+.tew-search-input {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    margin-left: 5px;
+}
+
+.tew-search-input > .unity-base-text-field__input {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    color: var(--c-text);
+    font-size: 12px;
+    padding: 1px;
+}
+
+.tew-clear-btn {
+    width: 18px;
+    height: 18px;
+    border-radius: 9px;
+    background-color: var(--c-surface);
+    border-width: 0;
+    color: var(--c-text-muted);
+    font-size: 10px;
+    padding: 0;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.tew-chips-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+}
+
+.tew-chip {
+    font-size: 10px;
+    -unity-font-style: bold;
+    padding-left: 9px;
+    padding-right: 9px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    border-radius: 10px;
+    margin-right: 5px;
+    margin-bottom: 4px;
+    background-color: var(--c-surface);
+    border-width: 1px;
+    border-color: var(--c-border);
+    color: var(--c-text-muted);
+}
+
+.tew-chip:hover {
+    background-color: var(--c-surface-hover);
+    color: var(--c-text);
+}
+
+.tew-chip--selected {
+    background-color: var(--c-primary);
+    border-color: var(--c-border-selected);
+    color: #FFFFFF;
+}
+
+/* ==================== 2-LINE CHANNEL CARDS (NEVER CRUSHES NAME!) ==================== */
+
+.tew-channel-scroll {
+    flex-grow: 1;
+}
+
+.tew-channel-item {
+    background-color: var(--c-surface);
+    border-radius: 9px;
+    border-width: 1px;
+    border-color: var(--c-border-subtle);
+    padding-left: 10px;
+    padding-right: 8px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    margin-bottom: 6px;
+    transition-property: background-color, border-color;
+    transition-duration: 0.1s;
+}
+
+.tew-channel-item:hover {
+    background-color: var(--c-surface-hover);
+}
+
+.tew-channel-item--selected {
+    background-color: var(--c-surface-selected);
+    border-color: var(--c-border-selected);
+}
+
+.tew-channel-top-line {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.tew-channel-name {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    margin-right: 8px;
+    font-size: 12px;
+    -unity-font-style: bold;
+    color: var(--c-text);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    -unity-text-overflow-position: end;
+}
+
+.tew-channel-meta-line {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 5px;
+}
+
+/* Badges */
+.tew-badge {
+    font-size: 10px;
+    -unity-font-style: bold;
+    padding-left: 6px;
+    padding-right: 6px;
+    padding-top: 1px;
+    padding-bottom: 1px;
+    border-radius: 5px;
+    margin-right: 6px;
+    flex-shrink: 0;
+    -unity-text-align: middle-center;
+}
+
+.tew-badge--void {
+    background-color: var(--c-mint-bg);
+    color: var(--c-mint-fg);
+}
+
+.tew-badge--primitive {
+    background-color: var(--c-sky-bg);
+    color: var(--c-sky-fg);
+}
+
+.tew-badge--enum {
+    background-color: var(--c-violet-bg);
+    color: var(--c-violet-fg);
+}
+
+.tew-badge--custom {
+    background-color: var(--c-yellow-bg);
+    color: var(--c-yellow-fg);
+}
+
+.tew-badge--log {
+    background-color: var(--c-coral-bg);
+    color: var(--c-coral-fg);
+}
+
+.tew-sub-pill {
+    font-size: 10px;
+    -unity-font-style: bold;
+    padding-left: 6px;
+    padding-right: 6px;
+    padding-top: 1px;
+    padding-bottom: 1px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.06);
+    color: var(--c-text-muted);
+    flex-shrink: 0;
+}
+
+.tew-sub-pill--active {
+    background-color: var(--c-mint-bg);
+    color: var(--c-mint-fg);
+}
+
+.tew-mini-emit-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 12px;
+    background-color: var(--c-card);
+    border-width: 1px;
+    border-color: var(--c-border);
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.tew-mini-emit-btn:hover {
+    background-color: var(--c-primary);
+    border-color: var(--c-border-selected);
+}
+
+/* ==================== BUTTONS ==================== */
+
+.tew-btn {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    padding-left: 11px;
+    padding-right: 11px;
+    border-radius: 14px;
+    background-color: var(--c-surface);
+    border-width: 1px;
+    border-color: var(--c-border);
+    color: var(--c-text);
+    font-size: 11px;
+    -unity-font-style: bold;
+    margin-right: 6px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    transition-property: background-color, border-color;
+    transition-duration: 0.1s;
+}
+
+.tew-btn:hover {
+    background-color: var(--c-surface-hover);
+}
+
+.tew-btn--primary {
+    background-color: var(--c-primary);
+    border-color: var(--c-border-selected);
+    color: #FFFFFF;
+}
+
+.tew-btn--primary:hover {
+    background-color: var(--c-primary-hover);
+}
+
+/* ==================== SCENE OBJECTS & FEED ==================== */
+
+.tew-user-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--c-surface);
+    border-radius: 8px;
+    border-width: 1px;
+    border-color: var(--c-border-subtle);
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    margin-bottom: 5px;
+}
+
+.tew-user-row:hover {
+    background-color: var(--c-surface-hover);
+    border-color: var(--c-border-selected);
+}
+
+.tew-user-title {
+    font-size: 12px;
+    -unity-font-style: bold;
+    color: var(--c-text);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.tew-user-detail {
+    font-size: 10px;
+    color: var(--c-text-muted);
+    margin-top: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.tew-feed-row {
+    flex-direction: row;
+    align-items: center;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--c-border-subtle);
+}
+
+.tew-feed-time {
+    width: 64px;
+    font-size: 11px;
+    color: var(--c-text-muted);
+    flex-shrink: 0;
+}
+
+.tew-feed-frame {
+    width: 60px;
+    font-size: 11px;
+    color: var(--c-text-muted);
+    flex-shrink: 0;
+}
+
+.tew-feed-channel {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 70px;
+    margin-right: 8px;
+    font-size: 11px;
+    -unity-font-style: bold;
+    color: var(--c-sky-fg);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.tew-feed-payload {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 50px;
+    font-size: 11px;
+    color: var(--c-text);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.tew-feed-subs {
+    width: 44px;
+    font-size: 11px;
+    -unity-text-align: middle-right;
+    color: var(--c-mint-fg);
+    -unity-font-style: bold;
+    flex-shrink: 0;
+}
+
+.tew-code-box {
+    background-color: #1A1A1A;
+    border-radius: 9px;
+    border-width: 1px;
+    border-color: var(--c-border);
+    padding: 12px;
+    margin-top: 8px;
+}
+
+.tew-code-text {
+    font-size: 12px;
+    color: var(--c-text);
+    white-space: normal;
+}
+
+.tew-empty-state {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+/* Native Unity fields spacing inside cards (leave Unity dark checkbox untouched so Toggle works natively!) */
+.tew-card .unity-base-field {
+    margin-top: 3px;
+    margin-bottom: 5px;
+}
+
+.tew-card .unity-base-field__label {
+    min-width: 110px;
+    color: var(--c-text);
+}
+
+.tew-card .unity-base-text-field__input,
+.tew-card .unity-base-popup-field__input,
+.tew-card .unity-object-field__input {
+    border-radius: 6px;
+    padding-left: 7px;
+    padding-right: 7px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+/* Scrollbar polish */
+.tew-root .unity-scroller--vertical > .unity-scroller__low-button,
+.tew-root .unity-scroller--vertical > .unity-scroller__high-button {
+    display: none;
+}
+
+.tew-root .unity-scroller--vertical .unity-base-slider__tracker {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+
+.tew-root .unity-scroller--vertical .unity-base-slider__dragger {
+    background-color: #4A4A4A;
+    border-radius: 4px;
+    width: 6px;
+}

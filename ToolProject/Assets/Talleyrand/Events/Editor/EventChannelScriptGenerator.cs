@@ -9,33 +9,21 @@ namespace Talleyrand.Events.Editor
 {
     /// <summary>
     /// Générateur de scripts <see cref="EventChannel{T}"/> concrets pour les types personnalisés du projet.
-    /// Utilise par défaut le dossier configuré dans <see cref="TalleyrandEventsSettings"/> (<c>Assets/Channels</c> par défaut).
+    /// Le namespace est entièrement optionnel (vide par défaut).
     /// </summary>
     public static class EventChannelScriptGenerator
     {
         public const string DefaultOutputFolder = TalleyrandEventsSettings.DefaultChannelsFolder;
         public const string DefaultMenuCategory = "Custom";
-        public const string DefaultNamespace = "Talleyrand.Events.Generated";
+        public const string DefaultNamespace = "";
         private const string ClassSuffix = "EventChannel";
 
         /// <summary>Dossier cible actif configuré pour le projet (<c>Assets/Channels</c> par défaut).</summary>
         public static string ConfiguredOutputFolder => TalleyrandEventsSettings.Instance.GeneratedChannelsFolder;
 
-        private const string ScriptTemplate =
-@"using Talleyrand.Events;
-using UnityEngine;
-
-namespace #NAMESPACE#
-{
-    /// <summary>Canal d'événement transportant une valeur de type <see cref=""#PAYLOAD_TYPE#""/>.</summary>
-    [CreateAssetMenu(fileName = ""#CLASS_NAME#"", menuName = ""Talleyrand/Events/#MENU_CATEGORY#/#CLASS_NAME#"")]
-    public sealed class #CLASS_NAME# : EventChannel<#PAYLOAD_TYPE#> { }
-}
-";
-
         /// <summary>
         /// Génère un fichier C# définissant une sous-classe concrète de <see cref="EventChannel{T}"/>.
-        /// Si <paramref name="outputFolder"/> vaut <c>null</c>, utilise <see cref="ConfiguredOutputFolder"/>.
+        /// <paramref name="targetNamespace"/> est optionnel (chaîne vide ou <c>null</c> = pas de bloc <c>namespace</c>).
         /// </summary>
         public static bool TryCreateChannelScript(
             string payloadType,
@@ -57,9 +45,10 @@ namespace #NAMESPACE#
                 return false;
             }
 
-            if (!IsValidTypeReference(targetNamespace))
+            string cleanNamespace = (targetNamespace ?? string.Empty).Trim();
+            if (!string.IsNullOrEmpty(cleanNamespace) && !IsValidTypeReference(cleanNamespace))
             {
-                Debug.LogError($"[EventChannelScriptGenerator] Invalid target namespace '{targetNamespace}'.");
+                Debug.LogError($"[EventChannelScriptGenerator] Invalid target namespace '{cleanNamespace}'.");
                 return false;
             }
 
@@ -88,7 +77,7 @@ namespace #NAMESPACE#
                 className,
                 payloadType.Trim(),
                 cleanCategory,
-                targetNamespace.Trim());
+                cleanNamespace);
 
             File.WriteAllText(fullPath, content, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
             AssetDatabase.Refresh();
@@ -103,18 +92,36 @@ namespace #NAMESPACE#
             return true;
         }
 
-        /// <summary>Construit le code source C# d'un script <c>EventChannel&lt;T&gt;</c> concret.</summary>
+        /// <summary>Construit le code source C# d'un script <c>EventChannel&lt;T&gt;</c> concret (avec ou sans namespace).</summary>
         public static string BuildChannelScriptContent(
             string className,
             string payloadType,
             string menuCategory = DefaultMenuCategory,
             string targetNamespace = DefaultNamespace)
         {
-            return ScriptTemplate
-                .Replace("#NAMESPACE#", targetNamespace)
-                .Replace("#CLASS_NAME#", className)
-                .Replace("#PAYLOAD_TYPE#", payloadType)
-                .Replace("#MENU_CATEGORY#", menuCategory);
+            string cleanCategory = string.IsNullOrWhiteSpace(menuCategory) ? DefaultMenuCategory : menuCategory.Trim('/');
+            string cleanNs = (targetNamespace ?? string.Empty).Trim();
+
+            var sb = new StringBuilder();
+            sb.AppendLine("using Talleyrand.Events;");
+            sb.AppendLine("using UnityEngine;");
+            sb.AppendLine();
+
+            if (string.IsNullOrEmpty(cleanNs))
+            {
+                sb.AppendLine($"/// <summary>Canal d'événement transportant une valeur de type <see cref=\"{payloadType}\"/>.</summary>");
+                sb.AppendLine($"[CreateAssetMenu(fileName = \"{className}\", menuName = \"Talleyrand/Events/{cleanCategory}/{className}\")]");
+                sb.AppendLine($"public sealed class {className} : EventChannel<{payloadType}> {{ }}");
+                return sb.ToString();
+            }
+
+            sb.AppendLine($"namespace {cleanNs}");
+            sb.AppendLine("{");
+            sb.AppendLine($"    /// <summary>Canal d'événement transportant une valeur de type <see cref=\"{payloadType}\"/>.</summary>");
+            sb.AppendLine($"    [CreateAssetMenu(fileName = \"{className}\", menuName = \"Talleyrand/Events/{cleanCategory}/{className}\")]");
+            sb.AppendLine($"    public sealed class {className} : EventChannel<{payloadType}> {{ }}");
+            sb.AppendLine("}");
+            return sb.ToString();
         }
 
         /// <summary>Construit un nom de classe valide à partir d'un nom de type (qualifié ou simple).</summary>

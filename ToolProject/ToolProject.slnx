@@ -1,9 +1,11 @@
 ﻿<Solution>
   <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Talleyrand.ProjectWindow.Editor.csproj" />
   <Project Path="Talleyrand.Events.Editor.csproj" />
   <Project Path="Talleyrand.Events.csproj" />
   <Project Path="Talleyrand.Utils.csproj" />
   <Project Path="Talleyrand.Utils.Editor.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
   <Project Path="Talleyrand.Events.Tests.EditMode.csproj" />
+  <Project Path="Talleyrand.ProjectWindow.Tests.EditMode.csproj" />
 </Solution>

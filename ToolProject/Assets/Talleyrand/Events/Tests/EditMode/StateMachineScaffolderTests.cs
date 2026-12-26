@@ -110,6 +110,11 @@ namespace MyGame.AI
             Assert.AreEqual("GameFlowStateEventChannel.cs", centralChannel.RelativePath);
             StringAssert.Contains("class GameFlowStateEventChannel : EventChannel<MyGame.Flow.GameFlowState>", centralChannel.Content);
             Assert.AreEqual("Assets/Channels", EventChannelScriptGenerator.DefaultOutputFolder);
+
+            // Vérifie que la génération sans namespace ne produit aucun bloc 'namespace'
+            string noNamespaceScript = EventChannelScriptGenerator.BuildChannelScriptContent("DamageEventChannel", "DamageInfo", "Combat", "");
+            Assert.IsFalse(noNamespaceScript.Contains("namespace "));
+            StringAssert.Contains("class DamageEventChannel : EventChannel<DamageInfo>", noNamespaceScript);
             Assert.IsTrue(TalleyrandEventsSettings.IsValidChannelsSubfolder("Assets/Channels", out _));
             Assert.IsFalse(TalleyrandEventsSettings.IsValidChannelsSubfolder("Assets", out _));
             Assert.IsFalse(TalleyrandEventsSettings.IsValidChannelsSubfolder("Assets/Talleyrand/Events/Channels", out _));

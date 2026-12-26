@@ -274,12 +274,16 @@ namespace Talleyrand.Events.Editor
                 ? enumName
                 : $"{effectiveEnumNs}.{enumName}";
 
+            string channelNs = string.IsNullOrWhiteSpace(request.TargetNamespace)
+                ? EventChannelScriptGenerator.DefaultNamespace
+                : request.TargetNamespace.Trim();
+
             string channelClassName = EventChannelScriptGenerator.BuildChannelClassName(enumName);
             string content = EventChannelScriptGenerator.BuildChannelScriptContent(
                 className: channelClassName,
                 payloadType: fullEnumType,
                 menuCategory: $"State Machines/{baseName}",
-                targetNamespace: EventChannelScriptGenerator.DefaultNamespace);
+                targetNamespace: channelNs);
 
             return new GeneratedScriptFile($"{channelClassName}.cs", content);
         }

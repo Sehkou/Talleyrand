@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: TestEnum_ChangeStateChannel
   m_EditorClassIdentifier: Assembly-CSharp::Talleyrand.Events.Generated.TestEnumEventChannel
   _description: 
-  _logOnRaise: 0
+  _logOnRaise: 1
   _debugPayload: 0

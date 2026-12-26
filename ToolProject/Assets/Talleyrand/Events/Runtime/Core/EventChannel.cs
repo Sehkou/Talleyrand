@@ -90,6 +90,11 @@ namespace Talleyrand.Events
             {
                 Debug.Log($"[EventChannel] '{name}' raised with payload '{payload}' ({_activeCount} listener(s)).", this);
             }
+
+            if (EventBusTelemetry.IsListening)
+            {
+                EventBusTelemetry.NotifyTypedRaised(this, payload, _activeCount);
+            }
 #endif
             int snapshotCount = _listeners.Count;
             _dispatchDepth++;
@@ -125,6 +130,24 @@ namespace Talleyrand.Events
 
         /// <inheritdoc/>
         public override void RaiseDebug() => Raise(_debugPayload);
+
+#if DEBUG
+        internal override void CollectDebugSubscribers(List<Delegate> results)
+        {
+            if (results == null)
+            {
+                return;
+            }
+
+            for (int i = 0; i < _listeners.Count; i++)
+            {
+                if (_listeners[i] != null)
+                {
+                    results.Add(_listeners[i]);
+                }
+            }
+        }
+#endif
 
         /// <inheritdoc/>
         public override void ClearListeners()
