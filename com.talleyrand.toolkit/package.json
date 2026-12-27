@@ -1,6 +1,6 @@
 {
   "name": "com.talleyrand.toolkit",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "displayName": "Talleyrand Toolkit",
   "description": "Modular Unreal-inspired comfort & architecture toolkit for Unity: zero-alloc ScriptableObject Event Channels, Finite/Channel State Machines, C# Struct/Enum & Channel scaffolding, Odin-style [Button] & [TagSelector], and opt-in Project Window enhancements (flat folder colors, Recent Files, and Content Drawer mode).",
   "unity": "6000.0",
