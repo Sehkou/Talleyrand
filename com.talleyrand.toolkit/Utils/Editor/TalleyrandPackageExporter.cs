@@ -1,5 +1,6 @@
 // Author: Clement PERSYN
 
+using System;
 using System.IO;
 using UnityEditor;
 using UnityEditor.PackageManager;
@@ -9,13 +10,32 @@ using UnityEngine;
 namespace Talleyrand.Utils.Editor
 {
     /// <summary>
-    /// Exporte le package UPM <c>com.talleyrand.toolkit</c> en une archive portable <c>.tgz</c> via l'API officielle
-    /// <see cref="Client.Pack(string, string)"/>, prête à être importée dans n'importe quel autre projet Unity
-    /// (<c>Package Manager &gt; + &gt; Add package from tarball...</c>) en préservant 100 % des GUID <c>.meta</c>.
+    /// Utilitaires de package UPM dans le menu <c>Talleyrand</c> :
+    /// ouverture de la documentation interactive à slides (<c>Documentation~/index.html</c>)
+    /// et export en archive portable <c>.tgz</c> via <see cref="Client.Pack(string, string)"/>.
     /// </summary>
     internal static class TalleyrandPackageExporter
     {
         private static PackRequest _activePackRequest;
+
+        [MenuItem("Talleyrand/Open Documentation", priority = 89)]
+        private static void OpenDocumentation()
+        {
+            UnityEditor.PackageManager.PackageInfo pkgInfo =
+                UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(TalleyrandPackageExporter).Assembly);
+
+            if (pkgInfo != null && !string.IsNullOrEmpty(pkgInfo.resolvedPath))
+            {
+                string localHtml = Path.Combine(pkgInfo.resolvedPath, "Documentation~", "index.html");
+                if (File.Exists(localHtml))
+                {
+                    Application.OpenURL(new Uri(localHtml).AbsoluteUri);
+                    return;
+                }
+            }
+
+            Application.OpenURL("https://github.com/Sehkou/Talleyrand/tree/main/com.talleyrand.toolkit#readme");
+        }
 
         [MenuItem("Talleyrand/Export Package (.tgz)...", priority = 90)]
         private static void ExportTarball()

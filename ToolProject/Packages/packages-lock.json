@@ -1,9 +1,9 @@
 {
   "dependencies": {
     "com.talleyrand.toolkit": {
-      "version": "file:com.talleyrand.toolkit",
+      "version": "file:../../com.talleyrand.toolkit",
       "depth": 0,
-      "source": "embedded",
+      "source": "local",
       "dependencies": {}
     },
     "com.unity.ai.navigation": {

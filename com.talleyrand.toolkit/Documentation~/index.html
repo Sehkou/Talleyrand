@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talleyrand Toolkit — Documentation &amp; Slides</title>
+  <style>
+    :root {
+      --bg-app: #16171a;
+      --bg-panel: #1f2126;
+      --bg-elevated: #272a31;
+      --bg-stage: #101114;
+      --bg-code: #131417;
+      --border: #32363f;
+      --border-strong: #434854;
+      --text-main: #e6e8ec;
+      --text-muted: #9ba1ae;
+      --text-dim: #6e7482;
+      --accent: #3d8bd9;
+      --accent-hover: #539ce6;
+      --accent-soft: rgba(61, 139, 217, 0.14);
+      --green: #3fb950;
+      --amber: #d29922;
+      --purple: #9b6bdf;
+      --radius: 8px;
+      --radius-lg: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-app);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    body {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ===== TOP HEADER ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 56px;
+      background: rgba(22, 23, 26, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+    }
+
+    .pill {
+      font-size: 11.5px;
+      font-family: var(--font-mono);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .pill--accent {
+      background: var(--accent-soft);
+      border-color: rgba(61, 139, 217, 0.4);
+      color: #7ab8f5;
+    }
+
+    .git-copy-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 6px 4px 12px;
+      max-width: 560px;
+      overflow: hidden;
+    }
+
+    .git-copy-bar code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 550;
+      padding: 5px 11px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: #323640;
+      border-color: #575e6e;
+    }
+
+    .btn--primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn--primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    /* ===== MAIN LAYOUT ===== */
+    .layout {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      max-width: 1420px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 56px;
+      height: calc(100vh - 56px);
+      overflow-y: auto;
+      border-right: 1px solid var(--border);
+      padding: 24px 16px;
+    }
+
+    .nav-group-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-dim);
+      margin: 18px 10px 6px;
+    }
+
+    .nav-group-title:first-child { margin-top: 0; }
+
+    .nav-link {
+      display: block;
+      padding: 6px 10px;
+      border-radius: 6px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      transition: background 0.12s, color 0.12s;
+    }
+
+    .nav-link:hover {
+      background: var(--bg-panel);
+      color: var(--text-main);
+    }
+
+    .content {
+      padding: 36px 44px 80px;
+      max-width: 1060px;
+    }
+
+    /* ===== TYPOGRAPHY & SECTIONS ===== */
+    section {
+      margin-bottom: 64px;
+      scroll-margin-top: 76px;
+    }
+
+    h1 {
+      font-size: 30px;
+      line-height: 1.2;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 21px;
+      margin: 0 0 8px;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h3 {
+      font-size: 16px;
+      margin: 24px 0 8px;
+    }
+
+    p {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+    }
+
+    .lead {
+      font-size: 16.5px;
+      color: var(--text-muted);
+      max-width: 780px;
+      margin-bottom: 24px;
+    }
+
+    .section-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+
+    /* ===== ARCHITECTURE CARDS ===== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 20px 0 28px;
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .card-title {
+      font-weight: 650;
+      font-size: 14.5px;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card p {
+      font-size: 13.5px;
+      margin: 0;
+    }
+
+    /* ===== CALLOUTS ===== */
+    .callout {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      margin: 16px 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .callout strong { color: var(--text-main); }
+    .callout--safe { border-left-color: var(--green); }
+    .callout--warn { border-left-color: var(--amber); }
+
+    /* ===== INTERACTIVE SLIDE DECK / CAROUSEL ===== */
+    .deck {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin: 20px 0 28px;
+    }
+
+    .deck-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 14px;
+      background: rgba(0, 0, 0, 0.18);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .deck-tab {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 550;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .deck-tab:hover {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+    }
+
+    .deck-tab.is-active {
+      background: var(--accent-soft);
+      border-color: rgba(61, 139, 217, 0.45);
+      color: #8cc4fa;
+    }
+
+    .deck-stage {
+      position: relative;
+      background: var(--bg-stage);
+      height: 470px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 56px;
+      border-bottom: 1px solid var(--border);
+      user-select: none;
+    }
+
+    .deck-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      cursor: zoom-in;
+    }
+
+    .deck-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: rgba(31, 33, 38, 0.88);
+      color: var(--text-main);
+      font-size: 18px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.14s, border-color 0.14s;
+    }
+
+    .deck-arrow:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .deck-arrow--prev { left: 12px; }
+    .deck-arrow--next { right: 12px; }
+
+    .deck-zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 14px;
+      font-size: 11px;
+      color: var(--text-dim);
+      background: rgba(16, 17, 20, 0.8);
+      padding: 2px 8px;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .deck-caption {
+      padding: 18px 22px;
+    }
+
+    .deck-caption-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .deck-slide-title {
+      font-size: 16px;
+      font-weight: 650;
+      color: var(--text-main);
+    }
+
+    .deck-counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .deck-slide-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .deck-slide-desc code, p code, li code, td code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #d3d8e2;
+    }
+
+    /* ===== CODE BLOCKS ===== */
+    .code-block {
+      position: relative;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin: 14px 0 20px;
+      overflow: hidden;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-dim);
+    }
+
+    .code-block pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.55;
+      color: #dfe3ec;
+    }
+
+    /* ===== TABLES ===== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 13.5px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(0, 0, 0, 0.2);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    td { color: var(--text-muted); }
+
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 2px 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      color: var(--text-main);
+    }
+
+    /* ===== LIGHTBOX ===== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(8, 9, 12, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.is-open { display: flex; }
+
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+    }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .content { padding: 24px 18px 60px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .deck-stage { height: 320px; padding: 12px 44px; }
+      .git-copy-bar { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">T</div>
+      <span>Talleyrand Toolkit</span>
+      <span class="pill pill--accent">v0.2.0</span>
+      <span class="pill">Unity 6000.0+</span>
+    </div>
+
+    <div class="git-copy-bar">
+      <code id="git-url-text">https://github.com/Sehkou/Talleyrand.git?path=/com.talleyrand.toolkit#main</code>
+      <button class="btn btn--primary" onclick="copyText('https://github.com/Sehkou/Talleyrand.git?path=/com.talleyrand.toolkit#main', this)">Copier l'URL Git</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="nav-group-title">Démarrage</div>
+      <a class="nav-link" href="#overview">Vue d'ensemble</a>
+      <a class="nav-link" href="#install">Installation &amp; Mises à jour</a>
+      <a class="nav-link" href="#assemblies">Architecture &amp; .asmdef</a>
+
+      <div class="nav-group-title">Modules &amp; Slides</div>
+      <a class="nav-link" href="#project-window">1. Project Window &amp; Drawer</a>
+      <a class="nav-link" href="#event-bus">2. ScriptableObject Event Bus</a>
+      <a class="nav-link" href="#state-machines">3. State Machines &amp; Scaffolder</a>
+      <a class="nav-link" href="#utils">4. Inspector Utils &amp; Lifecycle</a>
+
+      <div class="nav-group-title">Référence</div>
+      <a class="nav-link" href="#shortcuts">Raccourcis &amp; Menus</a>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="content">
+
+      <!-- OVERVIEW -->
+      <section id="overview">
+        <h1>Talleyrand Toolkit</h1>
+        <p class="lead">
+          Package Unity UPM modulaire inspiré du confort d'Unreal Engine : Event Bus <code>ScriptableObject</code> zéro allocation,
+          Finite &amp; Channel State Machines générées depuis un <code>enum</code>, attributs Inspector <code>[Button]</code> / <code>[TagSelector]</code>,
+          et amélioration non-intrusive de la fenêtre Project (dossiers <em>flat</em> colorés, historique <code>Recent Files</code> et mode Content Drawer <em>opt-in</em>).
+        </p>
+
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-title">Zéro magie &amp; Zéro GC <span class="pill">Runtime</span></div>
+            <p>Pas de singletons cachés ni de <code>LINQ</code> runtime. Boucles inverses ré-entrantes, tokens <code>IDisposable</code> struct et télémétrie compilée sous <code>#if DEBUG</code>.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Séparation UPM stricte <span class="pill">7 .asmdef</span></div>
+            <p>Aucune dépendance <code>UnityEditor</code> dans <code>Runtime/</code>. Les modules d'édition (<code>ProjectWindow</code>, générateurs C#) ont un coût nul dans les builds.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Respect de l'équipe <span class="pill">Opt-In</span></div>
+            <p>À l'importation du package, la fenêtre Project reste 100 % native. Le mode Content Drawer s'active par développeur dans <code>UserSettings/</code> (hors Git).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- INSTALLATION -->
+      <section id="install">
+        <div class="section-header">
+          <h2>Installation &amp; Mises à jour (UPM)</h2>
+        </div>
+
+        <p>Dans n'importe quel projet Unity 6 (<code>6000.0+</code>) : ouvrez <strong>Window &gt; Package Manager &gt; + &gt; Add package from git URL...</strong> et collez :</p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>URL Git UPM (branche main)</span>
+            <button class="btn" onclick="copyCode(this)">Copier</button>
+          </div>
+          <pre>https://github.com/Sehkou/Talleyrand.git?path=/com.talleyrand.toolkit#main</pre>
+        </div>
+
+        <div class="callout callout--safe">
+          <strong>Mises à jour contrôlées :</strong> Unity verrouille le hash exact du commit dans <code>Packages/packages-lock.json</code>.
+          Pousser une nouvelle version sur Git ne cassera jamais un autre projet en cours : chaque projet récupère la mise à jour quand il le décide en cliquant sur <strong>Update</strong> dans le Package Manager (ou en figeant un tag <code>#v0.2.0</code>).
+        </div>
+      </section>
+
+      <!-- DECK 1: PROJECT WINDOW & CONTENT DRAWER -->
+      <section id="project-window">
+        <div class="section-header">
+          <h2>1. Project Window, Dossiers colorés &amp; Content Drawer</h2>
+          <span class="pill">Editor-Only</span>
+        </div>
+
+        <p>
+          Plutôt que d'ajouter un second explorateur de fichiers lourd, Talleyrand enrichit directement la fenêtre <strong>Project native</strong> d'Unity
+          et lui associe un second onglet <strong>Recent Files</strong>.
+        </p>
+
+        <div class="deck" data-deck="drawer"></div>
+
+        <div class="callout">
+          <strong>Pourquoi la fenêtre Project des collègues reste intacte ?</strong>
+          Par défaut (<code>EnableContentDrawerMode = false</code>, <code>FolderTreeScale = 1.0</code>), aucun hook ne redimensionne ni ne ferme la fenêtre Project.
+          Les couleurs au clic droit et <kbd>Ctrl</kbd>+<kbd>H</kbd> (<em>Recent Files</em> autonome) restent utilisables par tous, et chacun active le tiroir <kbd>Ctrl</kbd>+<kbd>Espace</kbd> dans ses Préférences locales.
+        </div>
+      </section>
+
+      <!-- DECK 2: EVENT BUS -->
+      <section id="event-bus">
+        <div class="section-header">
+          <h2>2. ScriptableObject Event Bus &amp; Fenêtre Event Channels</h2>
+          <span class="pill">Talleyrand.Events</span>
+        </div>
+
+        <p>
+          Découplez vos systèmes sans singleton global grâce aux canaux <code>ScriptableObject</code> typés (<code>VoidEventChannel</code>, <code>IntEventChannel</code>,
+          <code>FloatEventChannel</code>, <code>BoolEventChannel</code>, <code>StringEventChannel</code>, <code>Vector2/3</code>, <code>GameObject</code>, <code>Transform</code>
+          ou vos propres <code>struct</code> / <code>enum</code>).
+        </p>
+
+        <div class="deck" data-deck="events"></div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>Abonnement sûr avec cycle de vie OnEnable / OnDisable (0 allocation GC)</span>
+            <button class="btn" onclick="copyCode(this)">Copier</button>
+          </div>
+          <pre>using Talleyrand.Events;
+using UnityEngine;
+
+public sealed class PlayerAudioFeedback : MonoBehaviour
+{
+    [SerializeField] private VoidEventChannel _onJumpChannel;
+    [SerializeField] private IntEventChannel _onDamageChannel;
+
+    private void OnEnable()
+    {
+        if (_onJumpChannel != null) _onJumpChannel.Register(HandleJump);
+        if (_onDamageChannel != null) _onDamageChannel.Register(HandleDamage);
+    }
+
+    private void OnDisable()
+    {
+        if (_onJumpChannel != null) _onJumpChannel.Unregister(HandleJump);
+        if (_onDamageChannel != null) _onDamageChannel.Unregister(HandleDamage);
+    }
+
+    private void HandleJump() =&gt; Debug.Log("Jump SFX!");
+    private void HandleDamage(int amount) =&gt; Debug.Log($"Hit for {amount}");
+}</pre>
+        </div>
+      </section>
+
+      <!-- DECK 3: STATE MACHINES & SCAFFOLDING -->
+      <section id="state-machines">
+        <div class="section-header">
+          <h2>3. Finite / Channel State Machines &amp; Génération C#</h2>
+          <span class="pill">Talleyrand.Events.StateMachine</span>
+        </div>
+
+        <p>
+          Deux variantes de machines à états basées sur un <code>enum</code> fermé, avec file d'attente ré-entrante, garde anti-boucle infinie (circuit breaker à 8 sauts)
+          et génération complète des scripts d'états + assets <code>ScriptableObject</code> en un clic droit.
+        </p>
+
+        <div class="deck" data-deck="fsm"></div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Modèle</th>
+              <th>Usage recommandé</th>
+              <th>Communication externe</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>FiniteStateMachine&lt;TState&gt;</code></td>
+              <td>Logique locale d'un acteur (ennemi, arme, porte)</td>
+              <td>Encapsulée : événements C# locaux (<code>StateChanged</code>) + pont optionnel <code>EventToState</code></td>
+            </tr>
+            <tr>
+              <td><code>ChannelStateMachine&lt;TState&gt;</code></td>
+              <td>États globaux ou partagés (GameFlow, Phase de boss, Joueur)</td>
+              <td>Connectée à 3 <code>EventChannel&lt;TState&gt;</code> générés automatiquement (<em>ChangeState</em>, <em>StateEntered</em>, <em>StateExited</em>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- DECK 4: UTILS -->
+      <section id="utils">
+        <div class="section-header">
+          <h2>4. Attributs Inspector &amp; Lifecycle Helpers</h2>
+          <span class="pill">Talleyrand.Utils</span>
+        </div>
+
+        <p>
+          Outils légers du quotidien inspirés d'Odin et d'Unreal : invoquez n'importe quelle méthode depuis l'Inspector avec <code>[Button]</code>,
+          filtrez proprement les tags Unity avec <code>[TagSelector]</code>, et câblez les événements physiques 2D/3D ou UI via <code>ComponentEventHandler</code>.
+        </p>
+
+        <div class="deck" data-deck="utils"></div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>Exemple [TagSelector] + [Button]</span>
+            <button class="btn" onclick="copyCode(this)">Copier</button>
+          </div>
+          <pre>using Talleyrand.Utils;
+using UnityEngine;
+
+public sealed class SpawnPointTester : MonoBehaviour
+{
+    [TagSelector]
+    [SerializeField] private string _targetTag = "Player";
+
+    [Button("Spawn Test Wave")]
+    private void SpawnWave()
+    {
+        Debug.Log($"Spawning wave filtered for tag: {_targetTag}");
+    }
+}</pre>
+        </div>
+      </section>
+
+      <!-- ARCHITECTURE & ASSEMBLIES -->
+      <section id="assemblies">
+        <div class="section-header">
+          <h2>Architecture &amp; Assemblies (.asmdef)</h2>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Assembly</th>
+              <th>Plateforme</th>
+              <th>Rôle</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Talleyrand.Utils</code></td>
+              <td>Runtime (Toutes)</td>
+              <td><code>[Button]</code>, <code>[TagSelector]</code>, <code>ComponentEventHandler</code> (3D/2D via <code>versionDefines</code>), <code>UIComponentEventHandler</code></td>
+            </tr>
+            <tr>
+              <td><code>Talleyrand.Utils.Editor</code></td>
+              <td>Editor</td>
+              <td>Drawers Inspector, création <code>C# Struct</code> / <code>C# Enum</code>, exporteur <code>.tgz</code> et lanceur de documentation</td>
+            </tr>
+            <tr>
+              <td><code>Talleyrand.Events</code></td>
+              <td>Runtime (Toutes)</td>
+              <td><code>EventChannel&lt;T&gt;</code>, canaux primitifs/Unity, listeners, <code>FiniteStateMachine&lt;T&gt;</code>, <code>ChannelStateMachine&lt;T&gt;</code>, <code>EventToState</code></td>
+            </tr>
+            <tr>
+              <td><code>Talleyrand.Events.Editor</code></td>
+              <td>Editor</td>
+              <td>Fenêtre <code>Event Channels</code>, scanner de scène, générateurs de channels et de State Machines, <code>ProjectSettings</code></td>
+            </tr>
+            <tr>
+              <td><code>Talleyrand.ProjectWindow.Editor</code></td>
+              <td>Editor</td>
+              <td>Colorisation <em>flat</em> des dossiers, favoris, <code>Recent Files</code> (<kbd>Ctrl</kbd>+<kbd>H</kbd>) et mode Content Drawer (<kbd>Ctrl</kbd>+<kbd>Espace</kbd>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SHORTCUTS -->
+      <section id="shortcuts">
+        <div class="section-header">
+          <h2>Raccourcis clavier &amp; Menus Unity</h2>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Action</th>
+              <th>Raccourci / Emplacement</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ouvrir / Fermer le tiroir sur <strong>Project</strong></td>
+              <td><kbd>Ctrl</kbd> + <kbd>Espace</kbd></td>
+              <td>Actif quand <em>Enable Content Drawer Mode</em> est coché (modifiable dans <code>Edit &gt; Shortcuts &gt; Talleyrand</code>)</td>
+            </tr>
+            <tr>
+              <td>Ouvrir / Basculer sur <strong>Recent Files</strong></td>
+              <td><kbd>Ctrl</kbd> + <kbd>H</kbd></td>
+              <td>2e onglet du tiroir si Content Drawer actif, sinon fenêtre dockable autonome</td>
+            </tr>
+            <tr>
+              <td>Colorer un dossier / Ajouter aux favoris</td>
+              <td>Clic droit Project &gt; <code>Folder Color...</code> / <code>Toggle Favorite</code></td>
+              <td>Toujours disponible, conserve le style <em>flat</em> natif d'Unity</td>
+            </tr>
+            <tr>
+              <td>Fenêtre de supervision Event Bus</td>
+              <td><code>Talleyrand &gt; Event Channels</code></td>
+              <td>Inspection des abonnés de la scène, télémétrie Play Mode et création de channels</td>
+            </tr>
+            <tr>
+              <td>Créer un Struct ou un Enum C#</td>
+              <td><code>Assets &gt; Create &gt; Scripting &gt; C# Struct / C# Enum</code></td>
+              <td>Intégré directement au menu Scripting natif d'Unity</td>
+            </tr>
+            <tr>
+              <td>Générer un Channel ou une State Machine</td>
+              <td>Clic droit sur un Struct/Enum &gt; <code>Create &gt; Talleyrand &gt; ...</code></td>
+              <td>Crée automatiquement les scripts C#, états et assets <code>ScriptableObject</code></td>
+            </tr>
+            <tr>
+              <td>Préférences utilisateur / Projet</td>
+              <td><code>Edit &gt; Preferences &gt; Talleyrand</code> &amp; <code>Project Settings &gt; Talleyrand</code></td>
+              <td>Préférences UI dans <code>UserSettings/</code> ; dossier des channels générés dans <code>ProjectSettings/</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- FULLSCREEN IMAGE LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Aperçu plein écran" />
+  </div>
+
+  <script>
+    const DECKS = {
+      drawer: [
+        {
+          tab: "1. Tiroir Project (Ctrl+Espace)",
+          title: "Tiroir à 2 onglets (Project | Recent Files) & Dossiers flat colorés",
+          image: "images/drawer-project-colored.jpg",
+          desc: "<code>Ctrl + Espace</code> ouvre la fenêtre Project native en bas de l'éditeur avec <code>Recent Files</code> en 2e onglet. Les dossiers colorés conservent la silhouette <em>flat</em> exacte d'Unity (avec héritage automatique aux sous-dossiers, comme <code>LevelPlay/Editor</code>), l'arbre de gauche est redimensionné (icônes + texte) et le zoom de droite est mémorisé. Tant que le cadenas en haut à droite est ouvert, le tiroir se referme tout seul au clic externe ou dès la fin d'un Drag &amp; Drop vers la Scène ou l'Inspector."
+        },
+        {
+          tab: "2. Menu clic droit",
+          title: "Intégration directe au menu contextuel natif d'Unity",
+          image: "images/drawer-folder-context-menu.jpg",
+          desc: "Un clic droit sur n'importe quel dossier ou asset expose directement <code>Folder Color...</code> et <code>Toggle Favorite</code> à la racine du menu <code>Assets</code>, sans sous-menu superflu."
+        },
+        {
+          tab: "3. Palette Folder Color",
+          title: "Sélecteur de couleur rapide + Color Picker libre avec pipette",
+          image: "images/folder-color-picker.png",
+          desc: "Choisissez une teinte parmi les 16 swatches calibrés pour le thème sombre d'Unity, utilisez le champ <code>Custom</code> (avec pipette) pour une couleur libre en direct, ou cliquez sur <code>Reset</code> pour revenir à l'icône native (ou à la couleur héritée du dossier parent)."
+        },
+        {
+          tab: "4. Historique Recent (Ctrl+H)",
+          title: "2e onglet Recent Files : historique automatique des derniers assets",
+          image: "images/drawer-recent-history.jpg",
+          desc: "<code>Ctrl + H</code> ouvre exactement la même fenêtre à 2 onglets mais place immédiatement le focus sur <code>Recent Files</code> et sa barre de recherche. Tous les fichiers sélectionnés ou créés dans <code>Assets/</code> sont tracés par GUID (résilient aux renommages), prêts à être ouverts au clavier ou glissés-déposés dans la Scène."
+        },
+        {
+          tab: "5. Favoris ★",
+          title: "Filtre Favorites intégré & prévisualisation immédiate",
+          image: "images/drawer-recent-favorites.jpg",
+          desc: "Basculez sur le filtre <code>Favorites</code> pour retrouver instantanément vos scripts, prefabs, scènes ou dossiers clés marqués d'une étoile <code>★</code>."
+        },
+        {
+          tab: "6. Préférences Opt-In",
+          title: "Configuration locale par développeur (Edit > Preferences > Talleyrand)",
+          image: "images/preferences-project-window.png",
+          desc: "Stockées dans <code>UserSettings/TalleyrandProjectWindow.json</code> (ignoré par Git) : activation opt-in du mode Content Drawer, curseur <em>Left folder tree scale</em> (100 % à 160 %), verrouillage cadenas, fermeture après Drag &amp; Drop et bandes de couleur optionnelles par type d'asset."
+        }
+      ],
+      events: [
+        {
+          tab: "1. Déclaration C#",
+          title: "Référencement typé direct par ScriptableObject",
+          image: "images/code-event-channel-fields.png",
+          desc: "Aucune string magique ni registre statique : exposez simplement un champ <code>VoidEventChannel</code> ou <code>EventChannel&lt;T&gt;</code> dans votre composant et glissez l'asset dans l'Inspector."
+        },
+        {
+          tab: "2. Register & Raise",
+          title: "API minimale, ré-entrante et sans allocation GC",
+          image: "images/code-event-channel-api.png",
+          desc: "<code>Register</code> / <code>Unregister</code> (ou abonnement via token struct <code>Subscribe</code> compatible <code>IDisposable</code>) et <code>Raise</code>. L'itération interne en boucle inverse supporte la désinscription pendant un <code>Raise()</code> sans copie de liste."
+        },
+        {
+          tab: "3. Fenêtre Channels",
+          title: "Event Channels Window : vue d'ensemble, filtres et émission de test",
+          image: "images/event-window-channels.png",
+          desc: "Accessible via <code>Talleyrand &gt; Event Channels</code> (et responsive même dockée en colonne étroite à droite de l'Inspector). Filtrez vos canaux (<code>Void</code>, <code>Typed</code>, <code>Listening</code>, <code>Log On</code>), inspectez tous les GameObjects de la scène qui référencent un channel, et déclenchez un événement de test en un clic."
+        },
+        {
+          tab: "4. Live Activity",
+          title: "Télémétrie temps réel en Play Mode (#if DEBUG)",
+          image: "images/event-window-activity.png",
+          desc: "L'onglet <code>Activity</code> enregistre en direct chaque émission en Play Mode avec son horodatage, le numéro de frame exact, le channel, la valeur du payload (ex. <code>20</code>, <code>void</code>, valeur d'enum) et le nombre d'abonnés actifs."
+        },
+        {
+          tab: "5. New Channel Generator",
+          title: "Générateur visuel de nouveaux EventChannel<T>",
+          image: "images/event-window-new-channel.png",
+          desc: "Sélectionnez n'importe quel <code>struct</code> ou <code>enum</code> existant dans <code>Quick Pick Type</code> (namespace optionnel), prévisualisez le code C# généré en direct et créez le script dans le dossier centralisé du projet (<code>Assets/Channels/</code> par défaut, modifiable avec migration automatique des fichiers)."
+        },
+        {
+          tab: "6. Menu Create > Talleyrand",
+          title: "Création d'assets et génération depuis un Struct au clic droit",
+          image: "images/context-create-talleyrand.jpg",
+          desc: "Tous les ScriptableObjects d'événements sont rangés sous <code>Create &gt; Talleyrand &gt; Events</code>. Faire un clic droit sur un script de <code>struct</code> active aussi <code>Event Channel (From Struct)</code> (avec proposition automatique d'injecter <code>[System.Serializable]</code> s'il manque)."
+        }
+      ],
+      fsm: [
+        {
+          tab: "1. C# Struct & Enum",
+          title: "Création directe de Struct et Enum dans Create > Scripting",
+          image: "images/context-create-scripting.png",
+          desc: "Plus besoin de créer un <code>MonoBehaviour</code> pour tout effacer : <code>C# Struct</code> (pré-annoté <code>[System.Serializable]</code>) et <code>C# Enum</code> sont ajoutés directement dans le menu natif <code>Create &gt; Scripting</code> d'Unity."
+        },
+        {
+          tab: "2. Scaffolding FSM",
+          title: "Génération complète d'une State Machine ou Channel State Machine",
+          image: "images/context-create-talleyrand.jpg",
+          desc: "Faites un clic droit sur un <code>enum</code> (ou dans un dossier vide) &gt; <code>Create &gt; Talleyrand &gt; State Machine</code> ou <code>Channel State Machine</code> : Talleyrand génère la machine typée, une classe <code>FiniteState&lt;TEnum&gt;</code> par valeur de l'enum, le pont <code>EventToState</code>, le script de channel et crée automatiquement les 3 assets <code>.asset</code> dans un sous-dossier <code>SO/</code> après recompilation."
+        },
+        {
+          tab: "3. Inspector & EventToState",
+          title: "Diagnostics temps réel, contrôle manuel et table Event -> State",
+          image: "images/inspector-state-machine.jpg",
+          desc: "L'Inspector affiche l'état courant, l'état précédent, le compteur de transitions et permet de forcer une transition en Play Mode. En dessous, <code>EventToState</code> relie une liste de <code>VoidEventChannel</code> vers les états cibles avec détection automatique des doublons de triggers dans <code>OnValidate</code>."
+        }
+      ],
+      utils: [
+        {
+          tab: "1. Code [Button]",
+          title: "Attribut [Button] : exposer une méthode de test en une ligne",
+          image: "images/code-button-attribute.png",
+          desc: "Ajoutez simplement <code>[Button]</code> (avec libellé personnalisé et mode <code>Always</code>, <code>PlayModeOnly</code> ou <code>EditModeOnly</code>) au-dessus d'une méthode sur n'importe quel <code>MonoBehaviour</code> ou <code>ScriptableObject</code>."
+        },
+        {
+          tab: "2. Inspector [Button]",
+          title: "Bouton généré automatiquement dans l'Inspector",
+          image: "images/inspector-button-attribute.jpg",
+          desc: "L'éditeur fallback à réflexion mise en cache affiche le bouton sous les champs sérialisés sans avoir à écrire un <code>CustomEditor</code> dédié."
+        },
+        {
+          tab: "3. Code [TagSelector]",
+          title: "Attribut [TagSelector] combiné aux outils Inspector",
+          image: "images/code-tag-selector.png",
+          desc: "Annotez n'importe quel champ <code>string</code> avec <code>[TagSelector]</code> pour éviter les fautes de frappe sur les tags Unity."
+        },
+        {
+          tab: "4. Inspector [TagSelector]",
+          title: "Menu déroulant des tags projet avec option <Any (No Filter)>",
+          image: "images/inspector-tag-selector.jpg",
+          desc: "Permet de choisir un tag existant du projet ou <code>&lt;Any (No Filter)&gt;</code> (chaîne vide, utilisée notamment par <code>ComponentEventHandler</code> pour accepter toutes les collisions/triggers sans filtrage)."
+        }
+      ]
+    };
+
+    const activeDeckState = {};
+    let lastInteractedDeck = "drawer";
+
+    function initDecks() {
+      document.querySelectorAll(".deck[data-deck]").forEach(container => {
+        const key = container.getAttribute("data-deck");
+        const slides = DECKS[key];
+        if (!slides || !slides.length) return;
+
+        activeDeckState[key] = 0;
+
+        const tabsEl = document.createElement("div");
+        tabsEl.className = "deck-tabs";
+
+        slides.forEach((s, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "deck-tab" + (idx === 0 ? " is-active" : "");
+          btn.textContent = s.tab;
+          btn.addEventListener("click", () => setSlide(key, idx));
+          tabsEl.appendChild(btn);
+        });
+
+        const stageEl = document.createElement("div");
+        stageEl.className = "deck-stage";
+
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "deck-arrow deck-arrow--prev";
+        prevBtn.title = "Slide précédente";
+        prevBtn.innerHTML = "&#8249;";
+        prevBtn.addEventListener("click", () => stepSlide(key, -1));
+
+        const imgEl = document.createElement("img");
+        imgEl.alt = slides[0].title;
+        imgEl.src = slides[0].image;
+        imgEl.addEventListener("click", () => openLightbox(imgEl.src, imgEl.alt));
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "deck-arrow deck-arrow--next";
+        nextBtn.title = "Slide suivante";
+        nextBtn.innerHTML = "&#8250;";
+        nextBtn.addEventListener("click", () => stepSlide(key, 1));
+
+        const hintEl = document.createElement("div");
+        hintEl.className = "deck-zoom-hint";
+        hintEl.textContent = "Cliquer sur l'image pour agrandir";
+
+        stageEl.appendChild(prevBtn);
+        stageEl.appendChild(imgEl);
+        stageEl.appendChild(nextBtn);
+        stageEl.appendChild(hintEl);
+
+        const captionEl = document.createElement("div");
+        captionEl.className = "deck-caption";
+        captionEl.innerHTML = `
+          <div class="deck-caption-top">
+            <div class="deck-slide-title"></div>
+            <div class="deck-counter"></div>
+          </div>
+          <p class="deck-slide-desc"></p>
+        `;
+
+        container.appendChild(tabsEl);
+        container.appendChild(stageEl);
+        container.appendChild(captionEl);
+        container.addEventListener("mouseenter", () => { lastInteractedDeck = key; });
+
+        renderSlide(key);
+      });
+    }
+
+    function stepSlide(key, delta) {
+      const slides = DECKS[key];
+      const next = (activeDeckState[key] + delta + slides.length) % slides.length;
+      setSlide(key, next);
+    }
+
+    function setSlide(key, index) {
+      lastInteractedDeck = key;
+      activeDeckState[key] = index;
+      renderSlide(key);
+    }
+
+    function renderSlide(key) {
+      const container = document.querySelector(`.deck[data-deck="${key}"]`);
+      const slides = DECKS[key];
+      const idx = activeDeckState[key];
+      const slide = slides[idx];
+
+      container.querySelectorAll(".deck-tab").forEach((btn, i) => {
+        btn.classList.toggle("is-active", i === idx);
+      });
+
+      const img = container.querySelector(".deck-stage img");
+      img.src = slide.image;
+      img.alt = slide.title;
+
+      container.querySelector(".deck-slide-title").textContent = slide.title;
+      container.querySelector(".deck-counter").textContent = `${idx + 1} / ${slides.length}`;
+      container.querySelector(".deck-slide-desc").innerHTML = slide.desc;
+    }
+
+    function openLightbox(src, alt) {
+      const lb = document.getElementById("lightbox");
+      const img = document.getElementById("lightbox-img");
+      img.src = src;
+      img.alt = alt || "";
+      lb.classList.add("is-open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("is-open");
+    }
+
+    document.addEventListener("keydown", e => {
+      const lb = document.getElementById("lightbox");
+      if (e.key === "Escape" && lb.classList.contains("is-open")) {
+        closeLightbox();
+        return;
+      }
+      if (e.key === "ArrowLeft") stepSlide(lastInteractedDeck, -1);
+      if (e.key === "ArrowRight") stepSlide(lastInteractedDeck, 1);
+    });
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = "Copié !";
+        setTimeout(() => { btn.textContent = prev; }, 1400);
+      });
+    }
+
+    function copyCode(btn) {
+      const pre = btn.closest(".code-block").querySelector("pre");
+      copyText(pre.innerText, btn);
+    }
+
+    initDecks();
+  </script>
+</body>
+</html>

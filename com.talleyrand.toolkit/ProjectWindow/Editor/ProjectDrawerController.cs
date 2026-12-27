@@ -35,7 +35,11 @@ namespace Talleyrand.ProjectWindow.Editor
         private static readonly FieldInfo ProjectStartGridSizeField;
         private static readonly FieldInfo ProjectListAreaField;
         private static readonly FieldInfo ProjectDirectoriesWidthField;
+        private static readonly FieldInfo ProjectViewModeField;
         private static readonly MethodInfo ProjectInitMethod;
+        private static readonly MethodInfo ProjectGetActiveFolderPathMethod;
+        private static readonly MethodInfo ProjectGetFolderInstanceIdMethod;
+        private static readonly MethodInfo ProjectShowFolderContentsMethod;
         private static readonly PropertyInfo ListAreaGridSizeProp;
         private static readonly FieldInfo ParentHostViewField;
         private static readonly PropertyInfo ViewWindowProp;
@@ -52,18 +56,24 @@ namespace Talleyrand.ProjectWindow.Editor
         private static bool _dropPerformedOutsideDrawer;
         private static bool _closeScheduled;
         private static bool _pendingCloseFromDrop;
+        private static bool _isRestoringProjectState;
 
         static ProjectDrawerController()
         {
             Assembly editorAsm = typeof(EditorWindow).Assembly;
             const BindingFlags InstanceAny = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+            const BindingFlags AnyMember = InstanceAny | BindingFlags.Static;
 
             ProjectBrowserType = editorAsm.GetType(ProjectBrowserTypeName);
             ProjectIsLockedProp = ProjectBrowserType?.GetProperty("isLocked", InstanceAny);
             ProjectStartGridSizeField = ProjectBrowserType?.GetField("m_StartGridSize", InstanceAny);
             ProjectListAreaField = ProjectBrowserType?.GetField("m_ListArea", InstanceAny);
             ProjectDirectoriesWidthField = ProjectBrowserType?.GetField("m_DirectoriesAreaWidth", InstanceAny);
+            ProjectViewModeField = ProjectBrowserType?.GetField("m_ViewMode", InstanceAny);
             ProjectInitMethod = ProjectBrowserType?.GetMethod("Init", InstanceAny, null, Type.EmptyTypes, null);
+            ProjectGetActiveFolderPathMethod = ProjectBrowserType?.GetMethod("GetActiveFolderPath", InstanceAny, null, Type.EmptyTypes, null);
+            ProjectGetFolderInstanceIdMethod = ProjectBrowserType?.GetMethod("GetFolderInstanceID", AnyMember, null, new[] { typeof(string) }, null);
+            ProjectShowFolderContentsMethod = ProjectBrowserType?.GetMethod("ShowFolderContents", InstanceAny);
 
             Type objectListAreaType = editorAsm.GetType("UnityEditor.ObjectListArea");
             ListAreaGridSizeProp = objectListAreaType?.GetProperty("gridSize", InstanceAny);
@@ -914,16 +924,21 @@ namespace Talleyrand.ProjectWindow.Editor
             ProjectWindowStateData state = ProjectWindowStore.State;
             int savedGridSize = state.ProjectGridSize;
             float savedDirWidth = state.ProjectDirectoriesWidth;
+            string targetFolder = ResolveSavedActiveFolder(state);
 
-            if (savedGridSize < 16 && savedDirWidth < 80f)
+            bool hasCustomFolder = !string.IsNullOrEmpty(targetFolder) &&
+                                   !string.Equals(targetFolder, "Assets", StringComparison.Ordinal);
+
+            if (savedGridSize < 16 && savedDirWidth < 80f && !hasCustomFolder)
             {
                 return;
             }
 
+            _isRestoringProjectState = true;
             try
             {
-                // Force l'initialisation immédiate de ProjectBrowser pour que Init() ne réécrase pas
-                // m_DirectoriesAreaWidth à 200 px lors du premier OnGUI.
+                // Force l'initialisation immédiate de ProjectBrowser pour que Init() / EnsureValidSetup()
+                // tourne maintenant (et pas au 1er OnGUI où il réécraserait le dossier actif sur "Assets").
                 ProjectInitMethod?.Invoke(project, null);
 
                 if (savedGridSize >= 16)
@@ -941,17 +956,87 @@ namespace Talleyrand.ProjectWindow.Editor
                     ProjectDirectoriesWidthField.SetValue(project, savedDirWidth);
                 }
 
+                if (hasCustomFolder)
+                {
+                    OpenFolderInTwoColumnBrowser(project, targetFolder);
+                }
+
                 project.Repaint();
             }
             catch
             {
                 // Tolérance stricte aux changements internes futurs d'Unity.
             }
+            finally
+            {
+                EditorApplication.delayCall += () =>
+                {
+                    if (project != null && hasCustomFolder)
+                    {
+                        OpenFolderInTwoColumnBrowser(project, targetFolder);
+                        project.Repaint();
+                    }
+
+                    _isRestoringProjectState = false;
+                };
+            }
+        }
+
+        private static string ResolveSavedActiveFolder(ProjectWindowStateData state)
+        {
+            if (!string.IsNullOrEmpty(state.LastActiveFolderGuid))
+            {
+                string byGuid = AssetDatabase.GUIDToAssetPath(state.LastActiveFolderGuid);
+                if (!string.IsNullOrEmpty(byGuid) && AssetDatabase.IsValidFolder(byGuid))
+                {
+                    return byGuid;
+                }
+            }
+
+            if (!string.IsNullOrEmpty(state.LastActiveFolderPath) &&
+                (AssetDatabase.IsValidFolder(state.LastActiveFolderPath) ||
+                 state.LastActiveFolderPath.StartsWith("Packages", StringComparison.Ordinal)))
+            {
+                return state.LastActiveFolderPath;
+            }
+
+            return "Assets";
+        }
+
+        private static void OpenFolderInTwoColumnBrowser(EditorWindow project, string folderPath)
+        {
+            if (project == null ||
+                string.IsNullOrEmpty(folderPath) ||
+                ProjectGetFolderInstanceIdMethod == null ||
+                ProjectShowFolderContentsMethod == null)
+            {
+                return;
+            }
+
+            try
+            {
+                // ShowFolderContents n'est valide qu'en mode TwoColumns (ViewMode == 1).
+                if (ProjectViewModeField != null && Convert.ToInt32(ProjectViewModeField.GetValue(project)) != 1)
+                {
+                    return;
+                }
+
+                object target = ProjectGetFolderInstanceIdMethod.IsStatic ? null : project;
+                object folderId = ProjectGetFolderInstanceIdMethod.Invoke(target, new object[] { folderPath });
+                if (folderId != null)
+                {
+                    ProjectShowFolderContentsMethod.Invoke(project, new[] { folderId, (object)true });
+                }
+            }
+            catch
+            {
+                // Ignore silencieusement si l'API interne évolue.
+            }
         }
 
         private static void CaptureProjectLayoutState(EditorWindow project)
         {
-            if (project == null || ProjectListAreaField == null)
+            if (_isRestoringProjectState || project == null || ProjectListAreaField == null)
             {
                 return;
             }
@@ -982,6 +1067,19 @@ namespace Talleyrand.ProjectWindow.Editor
                     if (!Mathf.Approximately(state.ProjectDirectoriesWidth, dirWidth))
                     {
                         state.ProjectDirectoriesWidth = dirWidth;
+                        dirty = true;
+                    }
+                }
+
+                if (ProjectGetActiveFolderPathMethod != null &&
+                    (ProjectViewModeField == null || Convert.ToInt32(ProjectViewModeField.GetValue(project)) == 1))
+                {
+                    string activeFolder = ProjectGetActiveFolderPathMethod.Invoke(project, null) as string;
+                    if (!string.IsNullOrEmpty(activeFolder) &&
+                        !string.Equals(state.LastActiveFolderPath, activeFolder, StringComparison.Ordinal))
+                    {
+                        state.LastActiveFolderPath = activeFolder;
+                        state.LastActiveFolderGuid = AssetDatabase.AssetPathToGUID(activeFolder) ?? string.Empty;
                         dirty = true;
                     }
                 }

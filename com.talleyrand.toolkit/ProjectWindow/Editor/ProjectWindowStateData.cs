@@ -84,6 +84,8 @@ namespace Talleyrand.ProjectWindow.Editor
         public float DrawerHeight = 380f;
         public int ProjectGridSize;
         public float ProjectDirectoriesWidth;
+        public string LastActiveFolderPath = "Assets";
+        public string LastActiveFolderGuid = string.Empty;
 
         [NonSerialized] private Dictionary<string, Color> _colorLookup;
         [NonSerialized] private int _revision;

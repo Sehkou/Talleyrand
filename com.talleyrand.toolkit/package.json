@@ -4,6 +4,7 @@
   "displayName": "Talleyrand Toolkit",
   "description": "Modular Unreal-inspired comfort & architecture toolkit for Unity: zero-alloc ScriptableObject Event Channels, Finite/Channel State Machines, C# Struct/Enum & Channel scaffolding, Odin-style [Button] & [TagSelector], and opt-in Project Window enhancements (flat folder colors, Recent Files, and Content Drawer mode).",
   "unity": "6000.0",
+  "documentationUrl": "https://github.com/Sehkou/Talleyrand/tree/main/com.talleyrand.toolkit#readme",
   "keywords": [
     "events",
     "scriptableobject",

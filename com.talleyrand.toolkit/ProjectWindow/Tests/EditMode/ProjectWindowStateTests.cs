@@ -125,12 +125,16 @@ namespace Talleyrand.ProjectWindow.Tests.EditMode
             state.SaveDrawerRect(valid);
             state.ProjectGridSize = 82;
             state.ProjectDirectoriesWidth = 245f;
+            state.LastActiveFolderPath = "Assets/Test";
+            state.LastActiveFolderGuid = "3c6748838b1a02c4fa87061ba217ba1f";
 
             var reloaded = JsonUtility.FromJson<ProjectWindowStateData>(JsonUtility.ToJson(state));
             Assert.IsTrue(reloaded.TryGetSavedDrawerRect(out Rect restored));
             Assert.AreEqual(valid, restored);
             Assert.AreEqual(82, reloaded.ProjectGridSize);
             Assert.AreEqual(245f, reloaded.ProjectDirectoriesWidth, 0.001f);
+            Assert.AreEqual("Assets/Test", reloaded.LastActiveFolderPath);
+            Assert.AreEqual("3c6748838b1a02c4fa87061ba217ba1f", reloaded.LastActiveFolderGuid);
         }
 
         [Test]
